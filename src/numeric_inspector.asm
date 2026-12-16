@@ -51,6 +51,29 @@ main:
     mov [first_copy], rsi
     mov [second_copy], rdi
 
+    ; verify: reload each copy and compare with the original register
+    mov   qword [verify_flag], 0         ; fail if not otherwise
+    mov   rax, [byte_copy]
+    cmp   rax, r8
+    jne   verify_done
+    mov   rax, [word_copy]
+    cmp   rax, r9
+    jne   verify_done
+    mov   rax, [dword_copy]
+    cmp   rax, r10
+    jne   verify_done
+    mov   rax, [qword_copy]
+    cmp   rax, r11
+    jne   verify_done
+    mov   rax, [first_copy]
+    cmp   rax, rsi
+    jne   verify_done
+    mov   rax, [second_copy]
+    cmp   rax, rdi
+    jne   verify_done
+    mov   qword [verify_flag], 1         ; all copies match
+
+verify_done:
     ; Part C: arithmetic
     ; addition
     mov rax, rsi
