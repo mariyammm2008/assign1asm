@@ -105,7 +105,7 @@ All operations use `rsi = 125` and `rdi = 8`. The result is calculated in `rax` 
 
 **Automatic check.** After copying, the program loads every copy from memory and compares it with the original register using `cmp`. If any value is different, it jumps to `verify_done` and `verify_flag` stays 0. If all six values match, `verify_flag` becomes 1.
 
-**Checking in the debugger.** I assembled the program with NASM, ran it, and checked the values in the GDB debugger. I put one breakpoint on `verify_done` (after the data transfer) and one on the last `ret` (after all arithmetic), and looked at the registers and memory. The screenshots are in sections D and E.
+**Checking in the debugger.** I assembled the program with NASM, ran it, and checked the values in the debugger. I put one breakpoint on `verify_done` (after the data transfer) and one on the last `ret` (after all arithmetic), and looked at the registers and memory. The screenshots are in sections D and E.
 
 | What I checked | Expected | Got |
 |----------------|----------|-----|
