@@ -51,5 +51,38 @@ main:
     mov [first_copy], rsi
     mov [second_copy], rdi
 
+    ; Part C: arithmetic
+    ; addition
+    mov rax, rsi
+    add rax, rdi
+    mov [sum_result], rax
+
+    ; subtraction
+    mov rax, rsi
+    sub rax, rdi
+    mov [difference_result], rax
+
+    ; multiplication
+    mov rax, rsi
+    imul rax, rdi
+    mov [product_result], rax
+
+    ; unsigned division
+    mov rax, rsi                         ; dividend = 125
+    xor edx, edx
+    div rdi                              ; rdx:rax / rdi
+    mov [quotient], rax                  ; 15
+    mov [remainder], rdx                 ; 5
+
+    ; signed addition
+    mov rax, [signed_number]             ; -37
+    add rax, rdi                         ; -37 + 8
+    mov [signed_result], rax             ; -29
+
+    ; constant
+    mov rax, rsi
+    imul rax, MULTIPLIER
+    mov [scaled_result], rax             ; 375
+
     xor eax, eax                         ; return 0
     ret
