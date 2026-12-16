@@ -35,5 +35,21 @@ section .text
 global main
 
 main:
+    ; TASK 1: load values into registers
+    movzx r8, byte [byte_value]
+    movzx r9, word [word_value]
+    mov   r10d, [dword_value]
+    mov   r11, [qword_value]
+    mov   rsi, [first_number]
+    mov   rdi, [second_number]
+
+    ; TASK 2: store values into .bss
+    mov [byte_copy], r8
+    mov [word_copy], r9
+    mov [dword_copy], r10
+    mov [qword_copy], r11
+    mov [first_copy], rsi
+    mov [second_copy], rdi
+
     xor eax, eax                         ; return 0
     ret
