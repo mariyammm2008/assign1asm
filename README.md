@@ -131,14 +131,6 @@ In this assignment I learned how data of different sizes is declared in memory, 
 2. Make sure the mode is set to x64 and the assembler is NASM (Settings → Build).
 3. Press **Debug** (F5), put a breakpoint on the last `ret`, and open **Debug → Show Registers** and the memory window to see the values.
 
-**On Linux (command line):**
-
-```bash
-nasm -f elf64 -g src/numeric_inspector.asm -o numeric_inspector.o
-gcc -no-pie -z noexecstack numeric_inspector.o -o numeric_inspector
-./numeric_inspector
-```
-
 ## Repository Structure
 
 ```
