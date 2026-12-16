@@ -75,6 +75,10 @@ I used `MOVZX` for the byte and the word because a simple `MOV` can't load a sma
 
 **Storing values into memory.** After that, every register is saved into its own variable in `.bss` (`byte_copy`, `word_copy`, `dword_copy`, `qword_copy`, `first_copy`, `second_copy`).
 
+**Screenshot: registers and copies in memory.** The program is stopped at `verify_done`. The registers hold the loaded values, the copies in `.bss` are the same, and `verify_flag = 1`.
+
+![Registers and .bss copies](docs/screenshots/registers.png)
+
 ## E. Arithmetic Operations
 
 All operations use `rsi = 125` and `rdi = 8`. The result is calculated in `rax` and then saved to memory.
@@ -93,11 +97,15 @@ All operations use `rsi = 125` and `rdi = 8`. The result is calculated in `rax` 
 
 **Check:** 125 = 8 × 15 + 5, so the quotient 15 and remainder 5 are correct.
 
+**Screenshot: arithmetic results in memory.** The program is stopped on the last `ret`. Memory shows 133, 117, 1000, 15, 5, -29 and 375. `signed_result` in hex is `0xffffffffffffffe3`, which is -29 in two's complement.
+
+![Arithmetic results](docs/screenshots/memory.png)
+
 ## F. Program Verification
 
 **Automatic check.** After copying, the program loads every copy from memory and compares it with the original register using `cmp`. If any value is different, it jumps to `verify_done` and `verify_flag` stays 0. If all six values match, `verify_flag` becomes 1.
 
-**Checking in the debugger.** I ran the program in SASM debug mode, put a breakpoint on the last `ret`, and looked at the registers and memory.
+**Checking in the debugger.** I assembled the program with NASM, ran it, and checked the values in the GDB debugger. I put one breakpoint on `verify_done` (after the data transfer) and one on the last `ret` (after all arithmetic), and looked at the registers and memory. The screenshots are in sections D and E.
 
 | What I checked | Expected | Got |
 |----------------|----------|-----|
@@ -109,15 +117,9 @@ All operations use `rsi = 125` and `rdi = 8`. The result is calculated in `rax` 
 | `signed_result` | -29 | -29 |
 | `scaled_result` | 375 | 375 |
 
-**Screenshots**
+**Screenshot: program execution.** The program assembles and links without errors and finishes with exit code 0.
 
-Registers after loading the values:
-
-![Registers](docs/screenshots/registers.png)
-
-Memory with the results of the arithmetic:
-
-![Memory](docs/screenshots/memory.png)
+![Assemble, link and run](docs/screenshots/build_and_run.png)
 
 ## G. Conclusion
 
@@ -129,6 +131,14 @@ In this assignment I learned how data of different sizes is declared in memory, 
 2. Make sure the mode is set to x64 and the assembler is NASM (Settings → Build).
 3. Press **Debug** (F5), put a breakpoint on the last `ret`, and open **Debug → Show Registers** and the memory window to see the values.
 
+**On Linux (command line):**
+
+```bash
+nasm -f elf64 -g src/numeric_inspector.asm -o numeric_inspector.o
+gcc -no-pie -z noexecstack numeric_inspector.o -o numeric_inspector
+./numeric_inspector
+```
+
 ## Repository Structure
 
 ```
@@ -137,6 +147,9 @@ assign1asm/
 │   └── numeric_inspector.asm
 ├── docs/
 │   └── screenshots/
+│       ├── build_and_run.png
+│       ├── registers.png
+│       └── memory.png
 ├── README.md
 └── .gitignore
 ```
